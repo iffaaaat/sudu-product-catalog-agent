@@ -88,3 +88,9 @@ def test_reducer_runs_inside_a_langgraph_graph():
     g.add_edge("b", END)
     out = g.compile().invoke({"messages": [], "shortlist": None})
     assert qty(out["shortlist"]) == [("P-0001", 5), ("P-0011", 1)]
+
+
+def test_seen_ids_union_keeps_order():
+    from catalog_agent.state import add_seen_ids
+    assert add_seen_ids(None, ["A", "B"]) == ["A", "B"]
+    assert add_seen_ids(["A", "B"], ["B", "C"]) == ["A", "B", "C"]

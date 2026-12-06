@@ -76,6 +76,19 @@ def add_shortlist_items(
     return merged
 
 
+def add_seen_ids(current: Optional[List[str]], update: Optional[List[str]]) -> List[str]:
+    """Union of product ids shown to the user so far, first-seen order kept."""
+    out = list(current or [])
+    for pid in update or []:
+        if pid not in out:
+            out.append(pid)
+    return out
+
+
 class AgentState(_LangChainAgentState):
     selected_product: Optional[Dict[str, Any]]
     shortlist: Annotated[Optional[List[Dict[str, Any]]], add_shortlist_items]
+    # Not in the brief: ids this conversation actually displayed (search
+    # results, details viewed). add_to_shortlist refuses any other id, so the
+    # model cannot add a real product it was never shown (write-up q. d).
+    seen_product_ids: Annotated[Optional[List[str]], add_seen_ids]

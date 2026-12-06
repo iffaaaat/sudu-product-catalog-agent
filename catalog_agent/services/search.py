@@ -192,8 +192,12 @@ class HybridSearch:
                     "confidence": top["score"], "results": [top]}
         choices = [r for r in ranked[: cfg.max_choices] if r["score"] >= floor]
         if not choices:
+            # Nothing reached the floor, but the closest rows are still the
+            # best "did you mean" suggestions (the scale makes some correct
+            # semantic matches land just under the floor -- see EVAL notes).
             return {**base, "status": "no_results", "reason": reason,
-                    "confidence": top["score"], "results": []}
+                    "confidence": top["score"], "results": [],
+                    "suggestions": [r for r in ranked[:3] if r["score"] > 0]}
         return {**base, "status": "needs_clarification", "reason": reason,
                 "confidence": top["score"], "results": choices}
 
