@@ -1,0 +1,12 @@
+# Pinned by the brief
+langchain==1.0.4
+langgraph==1.0.3
+
+# Pinned because langgraph==1.0.3 alone pulls an incompatible newer
+# langgraph-prebuilt (ImportError: ExecutionInfo) on a fresh install.
+langgraph-prebuilt==1.0.2
+langchain-core==1.0.7
+langchain-openai==1.0.3
+
+numpy>=2.0
+pytest>=8.0
