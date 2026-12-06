@@ -1,10 +1,16 @@
 {
   "label": "before",
-  "overrides": {},
+  "overrides": {
+    "rescale_semantic": false
+  },
   "keyword_only": false,
   "baseline": false,
   "top1": 15,
   "total": 20,
+  "auto_selected": 7,
+  "auto_correct": 7,
+  "clarify_contains_expected": 7,
+  "right_but_no_results": 3,
   "rows": [
     {
       "query": "hex bolt m12 50",
@@ -22,7 +28,7 @@
       "top1": "P-0001",
       "rank": 1,
       "status": "auto_selected",
-      "confidence": 1.1488,
+      "confidence": 1.1487,
       "margin": 0.2948,
       "reason": "exact_unique"
     },
@@ -83,7 +89,7 @@
       "rank": 1,
       "status": "needs_clarification",
       "confidence": 0.9417,
-      "margin": 0.0674,
+      "margin": 0.0673,
       "reason": "low_margin"
     },
     {
@@ -113,7 +119,7 @@
       "rank": 5,
       "status": "no_results",
       "confidence": 0.1984,
-      "margin": 0.0219,
+      "margin": 0.022,
       "reason": "below_floor"
     },
     {

@@ -1,6 +1,7 @@
 """Top-1 accuracy of search_products' ranking on eval/queries.json.
 
     python -m eval.run_eval                       # current config (hybrid)
+    python -m eval.run_eval --set rescale_semantic=false --label before
     python -m eval.run_eval --set w_sem=0.4 w_kw=0.6 --label tuned
     python -m eval.run_eval --keyword-only        # semantic lane off
     python -m eval.run_eval --baseline            # CatalogService.search
@@ -36,7 +37,10 @@ def _parse_overrides(pairs: list[str]) -> dict:
     for pair in pairs:
         key, value = pair.split("=", 1)
         default = getattr(SearchConfig(), key)
-        out[key] = type(default)(value)
+        if isinstance(default, bool):
+            out[key] = value.lower() in ("1", "true", "yes")
+        else:
+            out[key] = type(default)(value)
     return out
 
 
@@ -63,8 +67,18 @@ def run(label: str, overrides: dict, keyword_only: bool, baseline: bool) -> dict
                          "reason": out["reason"]})
 
     correct = sum(r["rank"] == 1 for r in rows)
+    auto = [r for r in rows if r["status"] == "auto_selected"]
     result = {"label": label, "overrides": overrides, "keyword_only": keyword_only,
-              "baseline": baseline, "top1": correct, "total": len(rows), "rows": rows}
+              "baseline": baseline, "top1": correct, "total": len(rows),
+              # Safety metrics: a wrong auto-select is the expensive mistake.
+              "auto_selected": len(auto),
+              "auto_correct": sum(r["rank"] == 1 for r in auto),
+              "clarify_contains_expected": sum(
+                  r["status"] == "needs_clarification" and r["rank"] is not None
+                  and r["rank"] <= 5 for r in rows),
+              "right_but_no_results": sum(
+                  r["status"] == "no_results" and r["rank"] == 1 for r in rows),
+              "rows": rows}
     out_dir = HERE / "results"
     out_dir.mkdir(exist_ok=True)
     (out_dir / f"{label}.json").write_text(json.dumps(result, indent=2))
@@ -82,6 +96,12 @@ def print_report(result: dict) -> None:
               f'{str(r["rank"] or "-"):>4}  {r["status"]:20} {conf:>6} {marg:>6}')
     fails = [r["query"] for r in result["rows"] if r["rank"] != 1]
     print(f"\nfailing ({len(fails)}): " + "; ".join(fails))
+    if not result["baseline"]:
+        a, c = result["auto_selected"], result["auto_correct"]
+        print(f"auto-select precision: {c}/{a} correct"
+              + ("" if a == c else "   <-- WRONG AUTO-SELECT"))
+        print(f'clarifications that contain the expected product: {result["clarify_contains_expected"]}')
+        print(f'ranked #1 but status no_results: {result["right_but_no_results"]}')
 
 
 def main() -> None:

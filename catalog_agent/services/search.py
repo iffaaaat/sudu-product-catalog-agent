@@ -43,6 +43,16 @@ class SearchConfig:
     # Keyword-only fallback (no embeddings): auto-select ONLY on a unique
     # exact code/name match; everything else becomes a clarification.
     fallback_floor: float = 0.34
+    # Semantic rescaling. Raw cosine from text-embedding-3-small sits in a
+    # narrow band (unrelated products still score ~0.23), while keyword
+    # scores use the full 0..1 range, so raw cosine under-weights the
+    # semantic lane. Rescale so a typical unrelated product -> 0 and a
+    # typical best match -> 1. Constants measured label-free over all
+    # 20x63 eval query/product pairs: median pair 0.23, median best 0.68.
+    # Only the bottom is clipped, so strong matches keep their order.
+    rescale_semantic: bool = True   # adopted: top-1 15->16, auto 7/7 -> 9/9
+    sem_low: float = 0.23
+    sem_high: float = 0.68
 
 
 def product_text(row: dict) -> str:
@@ -107,8 +117,12 @@ class HybridSearch:
     def _semantic_scores(self, q_vec: np.ndarray | None) -> np.ndarray | None:
         if q_vec is None or self._doc_vectors is None:
             return None
-        # Cosine similarity (vectors are unit length), clipped to [0, 1].
-        return np.clip(self._doc_vectors @ q_vec, 0.0, 1.0)
+        # Cosine similarity (vectors are unit length).
+        cos = self._doc_vectors @ q_vec
+        cfg = self.config
+        if cfg.rescale_semantic:
+            return np.maximum(0.0, (cos - cfg.sem_low) / (cfg.sem_high - cfg.sem_low))
+        return np.clip(cos, 0.0, 1.0)
 
     # -- combine + decide -----------------------------------------------------
 
