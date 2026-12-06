@@ -1,0 +1,190 @@
+{
+  "label": "baseline",
+  "overrides": {},
+  "keyword_only": false,
+  "baseline": true,
+  "top1": 10,
+  "total": 20,
+  "rows": [
+    {
+      "query": "hex bolt m12 50",
+      "expected_id": "P-0001",
+      "top1": "P-0001",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "FST-HB-M12X50",
+      "expected_id": "P-0001",
+      "top1": "P-0001",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "18 watt led panel",
+      "expected_id": "P-0032",
+      "top1": "P-0032",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "heavy duty galvanised hex bolt m12",
+      "expected_id": "P-0002",
+      "top1": "P-0002",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "CBL-PVC-25",
+      "expected_id": "P-0011",
+      "top1": "P-0011",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "mcb 63 amp c curve",
+      "expected_id": "P-0024",
+      "top1": "P-0024",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "armoured cable 6mm",
+      "expected_id": "P-0022",
+      "top1": "P-0013",
+      "rank": 2,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "brass cable gland pg16",
+      "expected_id": "P-0018",
+      "top1": "P-0018",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "TORQMAX",
+      "expected_id": "P-0043",
+      "top1": "P-0042",
+      "rank": 2,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "wd40",
+      "expected_id": "P-0055",
+      "top1": null,
+      "rank": null,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "elcb",
+      "expected_id": "P-0026",
+      "top1": null,
+      "rank": null,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "hard hat with vents",
+      "expected_id": "P-0049",
+      "top1": "P-0016",
+      "rank": 10,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "rust loosener can",
+      "expected_id": "P-0055",
+      "top1": "P-0061",
+      "rank": null,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "disposable hand protection",
+      "expected_id": "P-0050",
+      "top1": "P-0029",
+      "rank": null,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "fluorescent worker jacket",
+      "expected_id": "P-0052",
+      "top1": null,
+      "rank": null,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "spike arrestor for switchboard",
+      "expected_id": "P-0029",
+      "top1": "P-0002",
+      "rank": 7,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "dynabolt",
+      "expected_id": "P-0007",
+      "top1": null,
+      "rank": null,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "tape measure 5m",
+      "expected_id": "P-0041",
+      "top1": "P-0041",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "8 way distribution board",
+      "expected_id": "P-0028",
+      "top1": "P-0028",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    },
+    {
+      "query": "steel toe boots size 7",
+      "expected_id": "P-0053",
+      "top1": "P-0053",
+      "rank": 1,
+      "status": "-",
+      "confidence": null,
+      "margin": null
+    }
+  ]
+}

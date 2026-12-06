@@ -1,0 +1,210 @@
+{
+  "label": "before",
+  "overrides": {},
+  "keyword_only": false,
+  "baseline": false,
+  "top1": 15,
+  "total": 20,
+  "rows": [
+    {
+      "query": "hex bolt m12 50",
+      "expected_id": "P-0001",
+      "top1": "P-0001",
+      "rank": 1,
+      "status": "needs_clarification",
+      "confidence": 0.8439,
+      "margin": 0.0131,
+      "reason": "low_margin"
+    },
+    {
+      "query": "FST-HB-M12X50",
+      "expected_id": "P-0001",
+      "top1": "P-0001",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 1.1488,
+      "margin": 0.2948,
+      "reason": "exact_unique"
+    },
+    {
+      "query": "18 watt led panel",
+      "expected_id": "P-0032",
+      "top1": "P-0032",
+      "rank": 1,
+      "status": "needs_clarification",
+      "confidence": 0.8,
+      "margin": 0.075,
+      "reason": "low_margin"
+    },
+    {
+      "query": "heavy duty galvanised hex bolt m12",
+      "expected_id": "P-0002",
+      "top1": "P-0002",
+      "rank": 1,
+      "status": "needs_clarification",
+      "confidence": 0.8412,
+      "margin": 0.1346,
+      "reason": "low_margin"
+    },
+    {
+      "query": "CBL-PVC-25",
+      "expected_id": "P-0011",
+      "top1": "P-0011",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 1.2345,
+      "margin": 0.3418,
+      "reason": "exact_unique"
+    },
+    {
+      "query": "mcb 63 amp c curve",
+      "expected_id": "P-0024",
+      "top1": "P-0024",
+      "rank": 1,
+      "status": "needs_clarification",
+      "confidence": 0.8925,
+      "margin": 0.1237,
+      "reason": "low_margin"
+    },
+    {
+      "query": "armoured cable 6mm",
+      "expected_id": "P-0022",
+      "top1": "P-0022",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 1.254,
+      "margin": 0.4966,
+      "reason": "exact_unique"
+    },
+    {
+      "query": "brass cable gland pg16",
+      "expected_id": "P-0018",
+      "top1": "P-0018",
+      "rank": 1,
+      "status": "needs_clarification",
+      "confidence": 0.9417,
+      "margin": 0.0674,
+      "reason": "low_margin"
+    },
+    {
+      "query": "TORQMAX",
+      "expected_id": "P-0043",
+      "top1": "P-0042",
+      "rank": 2,
+      "status": "needs_clarification",
+      "confidence": 1.2509,
+      "margin": 0.0639,
+      "reason": "exact_match_ambiguous"
+    },
+    {
+      "query": "wd40",
+      "expected_id": "P-0055",
+      "top1": "P-0055",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 0.861,
+      "margin": 0.63,
+      "reason": "high_confidence"
+    },
+    {
+      "query": "elcb",
+      "expected_id": "P-0026",
+      "top1": "0090013",
+      "rank": 5,
+      "status": "no_results",
+      "confidence": 0.1984,
+      "margin": 0.0219,
+      "reason": "below_floor"
+    },
+    {
+      "query": "hard hat with vents",
+      "expected_id": "P-0049",
+      "top1": "P-0051",
+      "rank": 2,
+      "status": "needs_clarification",
+      "confidence": 0.3677,
+      "margin": 0.0306,
+      "reason": "low_confidence"
+    },
+    {
+      "query": "rust loosener can",
+      "expected_id": "P-0055",
+      "top1": "P-0055",
+      "rank": 1,
+      "status": "no_results",
+      "confidence": 0.2614,
+      "margin": 0.0803,
+      "reason": "below_floor"
+    },
+    {
+      "query": "disposable hand protection",
+      "expected_id": "P-0050",
+      "top1": "P-0029",
+      "rank": 3,
+      "status": "no_results",
+      "confidence": 0.2872,
+      "margin": 0.0638,
+      "reason": "below_floor"
+    },
+    {
+      "query": "fluorescent worker jacket",
+      "expected_id": "P-0052",
+      "top1": "P-0052",
+      "rank": 1,
+      "status": "no_results",
+      "confidence": 0.2666,
+      "margin": 0.0711,
+      "reason": "below_floor"
+    },
+    {
+      "query": "spike arrestor for switchboard",
+      "expected_id": "P-0029",
+      "top1": "P-0029",
+      "rank": 1,
+      "status": "no_results",
+      "confidence": 0.2789,
+      "margin": 0.0096,
+      "reason": "below_floor"
+    },
+    {
+      "query": "dynabolt",
+      "expected_id": "P-0007",
+      "top1": "P-0002",
+      "rank": 12,
+      "status": "no_results",
+      "confidence": 0.2153,
+      "margin": 0.0092,
+      "reason": "below_floor"
+    },
+    {
+      "query": "tape measure 5m",
+      "expected_id": "P-0041",
+      "top1": "P-0041",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 0.7927,
+      "margin": 0.3504,
+      "reason": "high_confidence"
+    },
+    {
+      "query": "8 way distribution board",
+      "expected_id": "P-0028",
+      "top1": "P-0028",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 0.9362,
+      "margin": 0.5271,
+      "reason": "high_confidence"
+    },
+    {
+      "query": "steel toe boots size 7",
+      "expected_id": "P-0053",
+      "top1": "P-0053",
+      "rank": 1,
+      "status": "auto_selected",
+      "confidence": 0.8381,
+      "margin": 0.6355,
+      "reason": "high_confidence"
+    }
+  ]
+}
