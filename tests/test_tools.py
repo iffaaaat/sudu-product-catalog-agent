@@ -194,3 +194,10 @@ def test_shortlist_reads_state_and_totals():
 def test_shortlist_empty():
     data = json.loads(call(tools.get_shortlist, {"state": state()}).content)
     assert data["items"] == [] and data["total"] == 0
+
+
+def test_search_by_product_id_selects_it():
+    data, update = payload(call(tools.search_products, {"query": " p-0007 "}))
+    assert data["status"] == "auto_selected" and data["reason"] == "product_id"
+    assert update["selected_product"]["id"] == "P-0007"
+    assert update["seen_product_ids"] == ["P-0007"]

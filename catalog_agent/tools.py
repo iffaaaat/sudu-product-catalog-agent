@@ -124,6 +124,18 @@ async def search_products(
             "status": "error", "error": "empty_query",
             "message": "Please tell me what product you are looking for."})
 
+    # A product id typed by the user ('P-0007', ' p-0007 ') is an exact,
+    # unambiguous reference: select it directly. Text search would treat
+    # 'P-0007' as words and suggest e.g. 'Safety Boots Size 7'.
+    pid = catalog().resolve_id(query)
+    if pid is not None:
+        row = catalog().get_product(pid)
+        return _command(tool_call_id, {
+            "status": "auto_selected", "query": query, "reason": "product_id",
+            "product": {"id": row["id"], "name": row["name"], "code": row["code"],
+                        "confidence": 1.0}},
+            selected_product=_summary(row), seen_product_ids=[row["id"]])
+
     result = await search_engine().asearch(query)  # awaits network I/O
     mode_note = ("Semantic search unavailable; keyword-only results."
                  if result["mode"] == "keyword_only" else None)
