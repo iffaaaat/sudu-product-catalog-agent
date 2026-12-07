@@ -8,6 +8,7 @@ return a Command so the update goes through the state reducers.
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from typing import Annotated, Any
 
@@ -22,6 +23,8 @@ from .services.catalog_client import CatalogClient
 from .services.search import HybridSearch
 
 MAX_CHARS = 2000
+# Catalog ids are 'P-0001' or legacy 7-digit '0090012' (data finding).
+_ID_SHAPE = re.compile(r"(?i)^(p-\d{3,}|\d{7})$")
 MAX_QUANTITY = 10_000
 
 # Fields the user decides on and the shortlist needs. Never dropped.
@@ -135,6 +138,14 @@ async def search_products(
             "product": {"id": row["id"], "name": row["name"], "code": row["code"],
                         "confidence": 1.0}},
             selected_product=_summary(row), seen_product_ids=[row["id"]])
+
+    # Shaped like an id ('P-9999', '0090099') but not in the catalog: say so,
+    # instead of text-searching it into unrelated "closest products".
+    if _ID_SHAPE.match(query.strip()):
+        return _command(tool_call_id, {
+            "status": "no_results", "error": "product_not_found", "query": query,
+            "message": f"No product with id {query.strip()!r}. Try a product name or code.",
+            "categories": catalog().categories()})
 
     result = await search_engine().asearch(query)  # awaits network I/O
     mode_note = ("Semantic search unavailable; keyword-only results."

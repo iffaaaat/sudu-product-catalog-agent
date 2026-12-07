@@ -26,7 +26,7 @@
       "top1": "P-0001",
       "rank": 1,
       "status": "auto_selected",
-      "confidence": 1.2684,
+      "confidence": 1.2685,
       "margin": 0.2885,
       "reason": "exact_unique"
     },
@@ -36,8 +36,8 @@
       "top1": "P-0032",
       "rank": 1,
       "status": "needs_clarification",
-      "confidence": 0.9817,
-      "margin": 0.1052,
+      "confidence": 0.9823,
+      "margin": 0.1057,
       "reason": "low_margin"
     },
     {
@@ -56,7 +56,7 @@
       "top1": "P-0011",
       "rank": 1,
       "status": "auto_selected",
-      "confidence": 1.4588,
+      "confidence": 1.4589,
       "margin": 0.3929,
       "reason": "exact_unique"
     },
@@ -66,8 +66,8 @@
       "top1": "P-0024",
       "rank": 1,
       "status": "auto_selected",
-      "confidence": 1.1634,
-      "margin": 0.1771,
+      "confidence": 1.1635,
+      "margin": 0.1772,
       "reason": "high_confidence"
     },
     {
@@ -76,7 +76,7 @@
       "top1": "P-0022",
       "rank": 1,
       "status": "auto_selected",
-      "confidence": 1.5022,
+      "confidence": 1.5023,
       "margin": 0.5739,
       "reason": "exact_unique"
     },
@@ -96,7 +96,7 @@
       "top1": "P-0042",
       "rank": 2,
       "status": "needs_clarification",
-      "confidence": 1.4953,
+      "confidence": 1.4954,
       "margin": 0.142,
       "reason": "exact_match_ambiguous"
     },
@@ -116,8 +116,8 @@
       "top1": "0090013",
       "rank": 5,
       "status": "no_results",
-      "confidence": 0.1342,
-      "margin": 0.0486,
+      "confidence": 0.1343,
+      "margin": 0.0488,
       "reason": "below_floor"
     },
     {
@@ -126,7 +126,7 @@
       "top1": "P-0049",
       "rank": 1,
       "status": "needs_clarification",
-      "confidence": 0.4424,
+      "confidence": 0.4425,
       "margin": 0.1358,
       "reason": "low_confidence"
     },
@@ -136,8 +136,8 @@
       "top1": "P-0055",
       "rank": 1,
       "status": "no_results",
-      "confidence": 0.2743,
-      "margin": 0.1784,
+      "confidence": 0.2742,
+      "margin": 0.1782,
       "reason": "below_floor"
     },
     {
@@ -146,8 +146,8 @@
       "top1": "P-0048",
       "rank": 2,
       "status": "no_results",
-      "confidence": 0.1898,
-      "margin": 0.0012,
+      "confidence": 0.1899,
+      "margin": 0.0014,
       "reason": "below_floor"
     },
     {
@@ -166,8 +166,8 @@
       "top1": "P-0029",
       "rank": 1,
       "status": "needs_clarification",
-      "confidence": 0.3131,
-      "margin": 0.0213,
+      "confidence": 0.3133,
+      "margin": 0.0214,
       "reason": "low_confidence"
     },
     {
@@ -187,7 +187,7 @@
       "rank": 1,
       "status": "auto_selected",
       "confidence": 1.0067,
-      "margin": 0.6155,
+      "margin": 0.6156,
       "reason": "high_confidence"
     },
     {

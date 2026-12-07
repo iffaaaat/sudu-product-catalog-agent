@@ -5,6 +5,10 @@
   "baseline": true,
   "top1": 10,
   "total": 20,
+  "auto_selected": 0,
+  "auto_correct": 0,
+  "clarify_contains_expected": 0,
+  "right_but_no_results": 0,
   "rows": [
     {
       "query": "hex bolt m12 50",

@@ -1,0 +1,4 @@
+# Demo 3: errors handled gracefully
+show me the details for product P-9999
+find the brass cable gland pg16
+add -2 of CBL-GLD-PG16-BR

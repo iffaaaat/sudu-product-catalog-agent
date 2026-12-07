@@ -1,0 +1,7 @@
+# Demo 2: shortlist state across turns, quantities merged by id
+find FST-HB-M12X50
+add 5 of them
+I also need armoured cable 6mm
+add 20 metres
+add 3 more hex bolts
+show my shortlist

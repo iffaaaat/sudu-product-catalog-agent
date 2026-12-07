@@ -124,3 +124,48 @@ def test_usage_middleware_records_every_model_call():
     _, _, usage = run_turns(script, ["show my list"])
     assert len(usage.records) == 2
     assert all(r["latency_ms"] >= 0 for r in usage.records)
+
+
+def test_batch_parallel_tool_calls_in_one_turn():
+    # Bonus: "add 5 of A and 3 of B" -> the model issues parallel calls in one
+    # step. Before the selected_product reducer this raised InvalidUpdateError.
+    both_searches = AIMessage("", tool_calls=[
+        {"id": "s1", "name": "search_products", "args": {"query": "FST-HB-M12X50"}},
+        {"id": "s2", "name": "search_products", "args": {"query": "CBL-PVC-25"}},
+    ])
+    both_adds = AIMessage("", tool_calls=[
+        {"id": "a1", "name": "add_to_shortlist", "args": {"product_id": "P-0001", "quantity": 5}},
+        {"id": "a2", "name": "add_to_shortlist", "args": {"product_id": "P-0011", "quantity": 3}},
+    ])
+    more_adds = AIMessage("", tool_calls=[
+        {"id": "a3", "name": "add_to_shortlist", "args": {"product_id": "P-0001", "quantity": 2}},
+        {"id": "a4", "name": "add_to_shortlist", "args": {"product_id": "P-0011", "quantity": 4}},
+    ])
+    script = [both_searches, both_adds, AIMessage("Added."), more_adds, AIMessage("Added more.")]
+    state, _, _ = run_turns(script, ["add 5 of FST-HB-M12X50 and 3 of CBL-PVC-25",
+                                     "add 2 more and 4 more"])
+    assert [(i["id"], i["quantity"]) for i in state["shortlist"]] == [("P-0001", 7), ("P-0011", 7)]
+
+
+def test_clarification_guard_restores_dropped_choices():
+    # The model lists only 2 of the 5 choices (seen in real gpt-4o-mini runs);
+    # the middleware replaces the reply with the tool's full list.
+    script = [
+        tc("search_products", 1, query="hex bolt"),   # 5 choices offline
+        AIMessage("1. Hex Bolt M12 x 50mm (FST-HB-M12X50)\n2. Hex Bolt M12 x 50mm HD (FST-HB-M12X50-HD)"),
+    ]
+    state, _, _ = run_turns(script, ["hex bolt"])
+    choices = tool_results(state, "search_products")[0]["choices"]
+    assert len(choices) == 5
+    reply = state["messages"][-1].content
+    assert all(c["code"] in reply for c in choices)
+    assert reply.startswith("Several products match")
+
+
+def test_clarification_guard_leaves_complete_reply_alone():
+    script = [tc("search_products", 1, query="cable gland pg16")]
+    state0, _, _ = run_turns(script + [AIMessage("placeholder")], ["cable gland pg16"])
+    choices = tool_results(state0, "search_products")[0]["choices"]
+    full = "Pick one:\n" + "\n".join(f'- {c["name"]} [{c["code"]}]' for c in choices)
+    state, _, _ = run_turns(script + [AIMessage(full)], ["cable gland pg16"])
+    assert state["messages"][-1].content == full

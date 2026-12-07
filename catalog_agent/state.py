@@ -85,8 +85,16 @@ def add_seen_ids(current: Optional[List[str]], update: Optional[List[str]]) -> L
     return out
 
 
+def last_selected(current: Optional[Dict[str, Any]], update: Optional[Dict[str, Any]]):
+    """Last write wins. A reducer (rather than a plain field) because parallel
+    tool calls in one step (batch: two searches that both auto-select) would
+    otherwise both write selected_product and LangGraph raises
+    InvalidUpdateError."""
+    return update
+
+
 class AgentState(_LangChainAgentState):
-    selected_product: Optional[Dict[str, Any]]
+    selected_product: Annotated[Optional[Dict[str, Any]], last_selected]
     shortlist: Annotated[Optional[List[Dict[str, Any]]], add_shortlist_items]
     # Not in the brief: ids this conversation actually displayed (search
     # results, details viewed). add_to_shortlist refuses any other id, so the

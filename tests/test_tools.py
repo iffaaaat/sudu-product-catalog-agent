@@ -201,3 +201,10 @@ def test_search_by_product_id_selects_it():
     assert data["status"] == "auto_selected" and data["reason"] == "product_id"
     assert update["selected_product"]["id"] == "P-0007"
     assert update["seen_product_ids"] == ["P-0007"]
+
+
+def test_search_unknown_id_shape_says_not_found():
+    data, update = payload(call(tools.search_products, {"query": "P-9999"}))
+    assert data["error"] == "product_not_found"
+    assert "closest_products" not in data
+    assert "selected_product" not in update

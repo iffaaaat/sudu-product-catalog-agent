@@ -1,0 +1,4 @@
+# Bonus: batch operations in one turn
+add 5 of FST-HB-M12X50 and 3 of CBL-PVC-25
+add 2 more of FST-HB-M12X50 and 4 more of CBL-PVC-25
+show my shortlist

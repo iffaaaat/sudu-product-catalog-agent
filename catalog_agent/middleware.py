@@ -23,7 +23,7 @@ from typing import Any
 
 from langchain.agents.middleware import AgentMiddleware
 from langchain.agents.middleware.types import ModelRequest
-from langchain_core.messages import ToolMessage
+from langchain_core.messages import AIMessage, ToolMessage
 
 logger = logging.getLogger(__name__)
 
@@ -75,6 +75,38 @@ def state_context(state: dict[str, Any], messages: list) -> str:
     return "\n".join(lines)
 
 
+def render_clarification(pending: dict) -> str:
+    lines = [pending.get("question") or "Which one do you mean?"]
+    lines += [f'{n}. {c["name"]} ({c["code"]})' for n, c in enumerate(pending["choices"], 1)]
+    return "\n".join(lines)
+
+
+def enforce_clarification(pending: dict | None, response):
+    """Hard guard for "the tool owns the question".
+
+    Real runs showed gpt-4o-mini sometimes drops choices it judges less
+    relevant, despite the prompt and the injected reminder. If the model's
+    reply to a pending clarification is a plain answer (no tool calls) that
+    does not mention every choice's code, replace it with the tool's own
+    question and the full numbered list.
+    """
+    if not pending:
+        return response
+    if isinstance(response, AIMessage):  # handlers may return a bare message
+        from langchain.agents.middleware.types import ModelResponse
+        response = ModelResponse(result=[response])
+    result = list(getattr(response, "result", []) or [])
+    for i, msg in enumerate(result):
+        if isinstance(msg, AIMessage) and not msg.tool_calls:
+            text = msg.content if isinstance(msg.content, str) else str(msg.content)
+            missing = [c["code"] for c in pending["choices"] if c["code"] not in text]
+            if missing:
+                logger.info("clarification guard: reply omitted %s; replaced", missing)
+                result[i] = msg.model_copy(update={"content": render_clarification(pending)})
+                response.result = result
+    return response
+
+
 class StateContextMiddleware(AgentMiddleware):
     def _inject(self, request: ModelRequest) -> ModelRequest:
         extra = state_context(request.state, request.messages)
@@ -82,10 +114,12 @@ class StateContextMiddleware(AgentMiddleware):
         return request.override(system_prompt=prompt)
 
     def wrap_model_call(self, request, handler):
-        return handler(self._inject(request))
+        pending = _pending_clarification(request.messages)
+        return enforce_clarification(pending, handler(self._inject(request)))
 
     async def awrap_model_call(self, request, handler):
-        return await handler(self._inject(request))
+        pending = _pending_clarification(request.messages)
+        return enforce_clarification(pending, await handler(self._inject(request)))
 
 
 class UsageMiddleware(AgentMiddleware):
